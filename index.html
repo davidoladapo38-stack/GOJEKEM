@@ -42,6 +42,7 @@
             justify-content: space-between;
             gap: 14px;
         }
+
         .site-brand{
             display: flex;
             align-items: center;
@@ -650,6 +651,27 @@
             .wa:hover{
                 background: var(--wine-deep);
             }
+            #siteHeader{position:sticky;top:0;z-index:1000;background:#F7F0E3;border-bottom:1px solid rgba(90,18,38,.22);width:100%}
+#siteHeader *{box-sizing:border-box;text-transform:none;letter-spacing:0;margin:0}
+#siteHeader .hdr-bar{max-width:1120px;margin:0 auto;padding:0 16px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#siteHeader .hdr-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#5A1226;min-width:0}
+#siteHeader .hdr-mark{width:34px;height:40px;border-radius:17px 17px 4px 4px;background:#5A1226;color:#F7F0E3;display:flex;align-items:center;justify-content:center;flex:none;font-size:17px}
+#siteHeader .hdr-name{font-family:Georgia,serif;font-size:14px;line-height:1.15;font-weight:400;color:#5A1226;max-width:170px}
+#siteHeader .hdr-nav{display:flex;align-items:center;gap:22px}
+#siteHeader .hdr-nav a{font-family:system-ui,Arial,sans-serif;font-size:15px;font-weight:500;color:#2B1018;text-decoration:none;line-height:1.2}
+#siteHeader .hdr-nav a:hover{text-decoration:underline}
+#siteHeader .hdr-nav a.hdr-give{background:#5A1226;color:#F7F0E3;padding:9px 20px;border-radius:999px}
+#siteHeader .hdr-toggle{display:none;background:none;border:2px solid #5A1226;color:#5A1226;border-radius:10px;padding:8px 14px;font:600 15px system-ui,Arial,sans-serif;cursor:pointer}
+
+@media (max-width:900px){
+  #siteHeader .hdr-toggle{display:block}
+  #siteHeader .hdr-nav{display:none;position:absolute;top:66px;left:0;right:0;background:#F7F0E3;flex-direction:column;align-items:stretch;gap:0;padding:4px 16px 18px;border-bottom:1px solid rgba(90,18,38,.22)}
+  #siteHeader .hdr-nav.open{display:flex}
+  #siteHeader .hdr-nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(90,18,38,.15)}
+  #siteHeader .hdr-nav a.hdr-give{margin-top:14px;text-align:center;border-bottom:0}
+    #siteHeader .hdr-nav a.hdr-give{margin-top:14px;text-align:center;border-bottom:0}
+}
+
             @media(max-width:90px){
                 .menu-toggle{
                     display: block;
@@ -706,23 +728,23 @@
     
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-bar">
-            <a href="#top" class="site-brand">
-                <span class="site-mark" aria-hidden="true">+</span>
-                <span class="site-name">GOJEKEM</span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-expanded="false">Menu</button>
-            <nav class="site-nav" id="siteNav" aria-label="Main">
-                 <a href="#About">About</a>
-                   <a href="#Sermons">Sermons</a>
-                    <a href="#events">Events</a>
-                     <a href="#Ministries">Ministries</a>
-                     <a href="#Contact">Contact</a>
-                     <a class="site-give" href="#give">Give</a>
-            </nav>
-        </div>
-    </header>
+   <header id="siteHeader">
+  <div class="hdr-bar">
+    <a class="hdr-brand" href="#top">
+      <span class="hdr-mark">✝️</span>
+      <span class="hdr-name">Gospel of Jesus Kingdom Evangelical Ministry</span>
+    </a>
+    <button class="hdr-toggle" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrNav">Menu</button>
+    <nav class="hdr-nav" id="hdrNav">
+      <a href="#about">About</a>
+      <a href="#sermons">Sermons</a>
+      <a href="#events">Events</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#contact">Contact</a>
+      <a class="hdr-give" href="#give">Give</a>
+    </nav>
+  </div>
+</header>
 
    
    <main id="top">
@@ -945,13 +967,18 @@
                     toggle.setAttribute("aria-expanded","false");
                 }
             });
-    document.getElementById("prayerForm").addEventListener("submit",function(e){
-        e.preventDefault();
-        var text= "Prayer request\nNamw:"+
-        document.getElementById("pName").value +
-        "\nPhone:"+ document.getElementById("pMsg").value;
-        window.open("https://wa.me/"+2347064746411 + "?text="+ encodeURIComponent(text),"-blank");
-    });
+  var hdrToggle = document.getElementById("hdrToggle");
+var hdrNav = document.getElementById("hdrNav");
+hdrToggle.addEventListener("click", function () {
+  var open = hdrNav.classList.toggle("open");
+  hdrToggle.setAttribute("aria-expanded", open);
+});
+hdrNav.addEventListener("click", function (e) {
+  if (e.target.tagName === "A") {
+    hdrNav.classList.remove("open");
+    hdrToggle.setAttribute("aria-expanded", "false");
+  }
+});
    </script>
     
 </body>
