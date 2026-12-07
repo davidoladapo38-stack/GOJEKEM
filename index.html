@@ -670,15 +670,25 @@
   #siteHeader .hdr-nav a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(90,18,38,.15)}
   #siteHeader .hdr-nav a.hdr-give{margin-top:14px;text-align:center;border-bottom:0}
     #siteHeader .hdr-nav a.hdr-give{margin-top:14px;text-align:center;border-bottom:0}
+    .times-grid{
+        grid-template-columns: 1fr 1fr
+    }
+    .times-grid>div{
+        border-right:0;
+        border-bottom:  1px solid var(--line);
+        padding: 20px 0
+    }
+    
+
 };
+
             @media (max-width:480px){
                 body{font-size: 16px;}
                 .times-grid{
-                    grid-template-columns: 1fr;
-
-                }
-           
-            }
+                    grid-template-columns:1fr 1fr }
+                    }
+                   
+         
             @media(prefers-reduced-motion: reduce)
             {
                 html{
@@ -730,7 +740,7 @@
     </section>
     <!--SERVICE TIMES-->
     <div class="times" id="visit">
-        <div class="times-grid">
+        <div class="wrap times-grid">
             <div>
                 <h3>Sunday Worship</h3>
                 <p>6:00 AM</p>
